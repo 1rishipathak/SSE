@@ -1,0 +1,166 @@
+:root {
+  --accent: black;
+  --resume-font: Arial, Helvetica, sans-serif;
+  --resume-size: 13px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background-color: cyan; }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 15px;
+  background-color: white;
+  border-bottom: 2px solid blue;
+}
+
+.optbox { display: flex; align-items: center; gap: 5px; }
+.optname { font-weight: bold; }
+
+button { border: none; padding: 6px 12px; }
+.tempbtn.chosen { background-color: orange; font-weight: bold; }
+.pdfbtn { background-color: green; color: white; font-weight: bold; }
+
+
+.content { padding: 20px 15px; }
+
+.formbox {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto 25px auto;
+  padding: 15px;
+  background-color: white;
+  border: 3px solid blue;
+}
+
+.formhead {
+  font-size: 16px;
+  margin: 20px 0 10px 0;
+  padding: 5px;
+  background-color: orange;
+  border: 2px solid black;
+}
+
+.formhead:first-child { margin-top: 0; }
+.formbox label { display: block; margin-bottom: 3px; }
+
+
+.formbox input,
+.formbox textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  font-family: sans-serif;
+  font-size: 13px;
+}
+
+.formbox textarea { resize: vertical; }
+
+.entrybox {
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: lightblue;
+  border: 2px solid black;
+}
+
+.entrybox input,
+.entrybox textarea { margin-bottom: 8px; }
+
+.delbtn { background-color: red; color: white; font-weight: bold; }
+
+.addbtn {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  background-color: lightgreen;
+  font-weight: bold;
+}
+
+
+.previewbox { width: 100%; max-width: 210mm; margin: 0 auto; }
+
+.previewtag {
+  display: inline-block;
+  margin: 0 0 10px 0;
+  padding: 3px 8px;
+  background-color: orange;
+  border: 2px solid black;
+  font-weight: bold;
+}
+
+.resume {
+  width: 100%;
+  min-height: 297mm;
+  padding: 15mm;
+  background-color: white;
+  border: 2px solid black;
+  font-family: var(--resume-font);
+  font-size: var(--resume-size);
+  color: black;
+  line-height: 1.5;
+}
+
+
+.r-name { margin: 0; font-size: 2em; }
+.r-role { margin: 4px 0; font-size: 1.15em; }
+.r-contact { margin: 4px 0; }
+.r-section { margin-top: 20px; }
+.r-section h2 { margin: 0 0 8px 0; font-size: 1.15em; text-transform: uppercase; }
+.r-section > p { margin: 0; white-space: pre-line; }
+.r-item { margin-bottom: 12px; }
+.r-item-top { font-weight: bold; font-size: 1.2em; }
+.r-item-sub { font-style: italic; }
+.r-item p { margin: 4px 0 0 0; white-space: pre-line; }
+.r-skills { margin: 0; padding-left: 20px; }
+
+
+.temp1 .r-head {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--accent);
+}
+
+.temp1 .r-section h2 {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--accent);
+  letter-spacing: 1px;
+}
+
+.temp2 .r-head {
+  margin-bottom: 10px;
+  padding: 15px;
+  background: var(--accent);
+  color: white;
+}
+
+.temp2 .r-section h2 {
+  padding-left: 8px;
+  color: var(--accent);
+  border-left: 5px solid var(--accent);
+}
+
+@media (max-width: 850px) {
+  .content { padding: 10px; }
+  .formbox { padding: 10px; }
+  .resume { min-height: auto; padding: 20px; }
+  .options { gap: 10px; }
+}
+
+
+@media print {
+  @page { size: A4; margin: 15mm; }
+
+  body > h1,
+  .options,
+  .formbox,
+  .previewtag { display: none; }
+
+  body { background: white; }
+  .content { padding: 0; }
+  .previewbox { max-width: none; }
+  .resume { min-height: auto; padding: 0; border: none; }
+  .r-item { break-inside: avoid; }
+  .temp2 .r-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
